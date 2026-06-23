@@ -1,0 +1,157 @@
+# WeatherAI Pro Architecture
+
+## System Overview
+
+WeatherAI Pro follows a modern full-stack architecture consisting of:
+
+* React Frontend
+* FastAPI Backend
+* MySQL Database
+* OpenWeatherMap API
+
+---
+
+## High-Level Architecture
+
+User
+
+↓
+
+React Frontend
+
+↓
+
+FastAPI Backend
+
+↓
+
+MySQL Database
+
+↓
+
+OpenWeatherMap API
+
+---
+
+## Frontend Layer
+
+Technology:
+
+* React
+* Tailwind CSS
+* Axios
+* Plotly
+
+Responsibilities:
+
+* Weather search
+* History management
+* Forecast visualization
+* Export actions
+* Map display
+
+---
+
+## Backend Layer
+
+Technology:
+
+* FastAPI
+* SQLAlchemy
+* Pydantic
+
+Responsibilities:
+
+* API routing
+* Business logic
+* OpenWeather integration
+* Data persistence
+* Export generation
+
+---
+
+## Database Layer
+
+MySQL
+
+Tables:
+
+### weather_queries
+
+Stores:
+
+* City searches
+* Coordinate searches
+* Current location searches
+
+### weather_records
+
+Stores:
+
+* Current weather
+* Forecast weather
+
+### forecast_results
+
+Stores:
+
+* Forecast outputs
+
+### exports
+
+Stores:
+
+* Export metadata
+
+---
+
+## External Services
+
+### OpenWeatherMap API
+
+Provides:
+
+* Current weather
+* Forecast data
+* Weather metadata
+
+---
+
+## Request Flow
+
+1. User searches weather
+2. Frontend calls FastAPI
+3. FastAPI requests OpenWeatherMap
+4. Data saved into MySQL
+5. Response returned to frontend
+6. Frontend displays results
+
+---
+
+## Export Flow
+
+1. User requests export
+2. Backend generates file
+3. Export metadata stored
+4. File returned to user
+
+---
+
+## Security
+
+* Environment variables
+* API key protection
+* Input validation using Pydantic
+* CORS configuration
+
+---
+
+## Scalability
+
+Future improvements:
+
+* Docker deployment
+* Redis caching
+* Authentication
+* Background workers
+* AI forecasting models

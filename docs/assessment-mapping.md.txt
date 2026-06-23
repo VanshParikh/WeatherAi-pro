@@ -1,0 +1,285 @@
+# PM Accelerator Assessment Mapping
+
+## Project
+
+WeatherAI Pro
+
+## Candidate
+
+Vansh Parikh
+
+## Role
+
+AI Engineer Intern Assessment
+
+---
+
+# Assessment Requirement Mapping
+
+## Backend Development
+
+### Requirement
+
+Build backend APIs.
+
+### Implementation
+
+✅ FastAPI
+
+Files:
+
+```text
+backend/app/routers/
+backend/app/services/
+```
+
+---
+
+## Database Integration
+
+### Requirement
+
+Store application data.
+
+### Implementation
+
+✅ MySQL
+
+Tables:
+
+* weather_queries
+* weather_records
+* forecast_results
+* exports
+
+Files:
+
+```text
+backend/app/models.py
+backend/app/database.py
+```
+
+---
+
+## Third-Party API Integration
+
+### Requirement
+
+Integrate external APIs.
+
+### Implementation
+
+✅ OpenWeatherMap API
+
+Files:
+
+```text
+backend/app/services/openweather_service.py
+```
+
+---
+
+## CRUD Operations
+
+### Requirement
+
+Create, Read, Update, Delete functionality.
+
+### Implementation
+
+✅ Create weather queries
+
+✅ Read weather history
+
+✅ Update query labels
+
+✅ Delete weather records
+
+Files:
+
+```text
+backend/app/routers/weather.py
+frontend/src/pages/History.jsx
+```
+
+---
+
+## Frontend Development
+
+### Requirement
+
+Develop a frontend interface.
+
+### Implementation
+
+✅ React
+
+✅ Tailwind CSS
+
+Pages:
+
+* Dashboard
+* History
+* Forecast
+* Analysis
+
+Files:
+
+```text
+frontend/src/pages/
+```
+
+---
+
+## Visualization
+
+### Requirement
+
+Display weather information visually.
+
+### Implementation
+
+✅ Plotly charts
+
+✅ Weather cards
+
+✅ Maps
+
+Files:
+
+```text
+frontend/src/components/
+```
+
+---
+
+## Geospatial Features
+
+### Requirement
+
+Support map-based visualization.
+
+### Implementation
+
+✅ Map integration
+
+Files:
+
+```text
+frontend/src/components/MapView.jsx
+```
+
+---
+
+## Data Export
+
+### Requirement
+
+Export data.
+
+### Implementation
+
+✅ CSV Export
+
+✅ JSON Export
+
+Files:
+
+```text
+backend/app/services/export_service.py
+```
+
+---
+
+## Error Handling
+
+### Requirement
+
+Handle failures gracefully.
+
+### Implementation
+
+✅ Centralized exception handling
+
+Files:
+
+```text
+backend/app/utils/error_handlers.py
+```
+
+---
+
+## Configuration Management
+
+### Requirement
+
+Use environment variables.
+
+### Implementation
+
+✅ .env configuration
+
+Files:
+
+```text
+backend/.env
+backend/app/config.py
+```
+
+---
+
+## System Architecture
+
+### Requirement
+
+Design scalable architecture.
+
+### Implementation
+
+✅ Layered Architecture
+
+* Frontend Layer
+* Backend Layer
+* Database Layer
+* External API Layer
+
+Documentation:
+
+```text
+docs/architecture.md
+```
+
+---
+
+# Additional Enhancements
+
+Implemented beyond minimum requirements:
+
+✅ History Management
+
+✅ Export Tracking
+
+✅ Weather Query Persistence
+
+✅ Forecast Persistence
+
+✅ Modular Service Architecture
+
+✅ Async Database Access
+
+✅ Responsive UI
+
+---
+
+# Project Outcome
+
+WeatherAI Pro demonstrates:
+
+* Full-Stack Development
+* API Integration
+* Database Engineering
+* Cloud-Ready Architecture
+* Modern Frontend Development
+* Backend Service Design
+
+This project satisfies the core requirements of the PM Accelerator AI Engineer Assessment.

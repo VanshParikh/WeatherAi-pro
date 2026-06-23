@@ -1,0 +1,203 @@
+# WeatherAI Pro API Documentation
+
+## Base URL
+
+```text
+http://localhost:8000/api
+```
+
+---
+
+# Health Endpoint
+
+## GET /health
+
+Check API health status.
+
+### Response
+
+```json
+{
+  "status": "healthy"
+}
+```
+
+---
+
+# Weather Endpoints
+
+## POST /weather/search/city
+
+Search weather using city name.
+
+### Request
+
+```json
+{
+  "city": "Mumbai"
+}
+```
+
+### Response
+
+Returns weather query and weather records.
+
+---
+
+## POST /weather/search/coordinates
+
+Search weather using coordinates.
+
+### Request
+
+```json
+{
+  "latitude": 19.0760,
+  "longitude": 72.8777
+}
+```
+
+---
+
+## POST /weather/search/current-location
+
+Search weather using browser coordinates.
+
+### Request
+
+```json
+{
+  "latitude": 19.0760,
+  "longitude": 72.8777
+}
+```
+
+---
+
+## GET /weather
+
+Retrieve all saved weather searches.
+
+### Response
+
+```json
+[
+  {
+    "id": 1,
+    "city": "Mumbai"
+  }
+]
+```
+
+---
+
+## GET /weather/{query_id}
+
+Retrieve weather details for a specific query.
+
+### Parameters
+
+| Name     | Type    |
+| -------- | ------- |
+| query_id | Integer |
+
+---
+
+## PUT /weather/{query_id}
+
+Update query label.
+
+### Request
+
+```json
+{
+  "label": "Home City"
+}
+```
+
+---
+
+## DELETE /weather/{query_id}
+
+Delete a weather query and related records.
+
+### Response
+
+```json
+{
+  "message": "Deleted successfully"
+}
+```
+
+---
+
+# Forecast Endpoints
+
+## POST /forecast/{query_id}
+
+Generate forecast data.
+
+### Response
+
+```json
+{
+  "query_id": 1,
+  "forecast_results": []
+}
+```
+
+---
+
+## GET /forecast/{query_id}
+
+Retrieve forecast results.
+
+---
+
+# Export Endpoints
+
+## GET /export/{query_id}/csv
+
+Export weather data as CSV.
+
+### Output
+
+CSV file download.
+
+---
+
+## GET /export/{query_id}/json
+
+Export weather data as JSON.
+
+### Output
+
+JSON file download.
+
+---
+
+# Error Responses
+
+## Validation Error
+
+```json
+{
+  "detail": "Invalid request data"
+}
+```
+
+## Not Found
+
+```json
+{
+  "detail": "Weather query not found"
+}
+```
+
+## Internal Server Error
+
+```json
+{
+  "detail": "Unexpected server error"
+}
+```
